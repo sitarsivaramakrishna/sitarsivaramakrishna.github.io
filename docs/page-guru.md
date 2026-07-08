@@ -15,7 +15,7 @@
 | 4 | `#faq` | FAQ | 41-item accordion organized in 2 groups: For Beginners (via `#beginners`) and For Intermediate Students (via `#intermediate`). Section nav buttons to jump between groups. Contact card at bottom. |
 | 5 | `#performances` | Student Performances | 2 student performance videos displayed horizontally. |
 | 6 | `#learn` | Learn to Play Sitar | 2 DVD videos (Vol 1 & 2) displayed horizontally, centered. |
-| 7 | `#testimonials` | Testimonials | 4 student review images. |
+| 7 | `#testimonials` | Testimonials | 4 student review images + 4 video testimonials (Ms Mayuri, Mr Arun, Smt Shobha, Ms Shrivani). |
 | 8 | `#portal` | Student Portal | Firebase-based scheduling portal (hidden until login). See `docs/academy-portal-plan.md` for full details. |
 
 ## Key Assets
