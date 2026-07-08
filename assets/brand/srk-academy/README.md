@@ -32,6 +32,7 @@ Files were renamed from the delivered kit by verified content, because the kit's
 These SVGs have only a `viewBox`, no `width`/`height` attributes — inside flex layouts with `max-height` + `width: auto` they can render at zero size. Add explicit `width`/`height` attributes to the `<svg>` tag on any copy used in the site (this was done for `assets/images/srk-academy-logo-2026.svg` and `-gold.svg`).
 
 ## Current site usage (derived from this kit)
-- `favicon.svg`, `favicon-32.png`, `favicon-192.png` — from gold-on-maroon / gold-transparent
+- `favicon.svg`, `favicon-32.png` — gold "SRK" monogram (Georgia Bold) on maroon; the full logo is illegible at tab size, so tab icons use the monogram
+- `favicon-192.png` — the sitar cropped from gold-transparent-1000.png (rotated upright, wordmark/crescent fragments erased, lines thickened) on maroon
 - `assets/images/srk-academy-logo-2026.svg` — maroon-transparent-500 + width/height fix (guru page header)
 - `assets/images/srk-academy-logo-2026-gold.svg` — gold-transparent-1000 + width/height fix (homepage explore card)
