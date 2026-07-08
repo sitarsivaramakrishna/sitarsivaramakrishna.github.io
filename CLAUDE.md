@@ -342,7 +342,9 @@ All source materials are in Google Drive:
 - `assets/images/heroes/` — 8 solo portrait hero images (WebP, ~1.4MB total) for split-layout hero rotation
 - `assets/images/concerts/` — Concert brochure images
 - `assets/images/aruna-logo.png` — Aruna Music Entertainment logo (transparent background)
-- `assets/images/srk-academy-logo-2026.svg` — SRK Academy logo (professional brand kit: transparent bg, maroon #47121d strokes, sitar + peacock + "SRK MUSIC ACADEMY" wordmark)
+- `assets/images/srk-academy-logo-2026.svg` — SRK Academy logo used on guru page header (maroon transparent, with width/height attrs added — kit SVGs lack them and render zero-size in flex layouts otherwise)
+- `assets/images/srk-academy-logo-2026-gold.svg` — gold variant used on homepage explore card (same width/height fix)
+- `assets/brand/srk-academy/` — **full SRK Academy brand kit (2026), source of truth for all SRK logo needs — always use these, never ~/Downloads/**. 12 variants × 4 formats (svg/png/jpg/eps) named by content: gold-on-maroon (Primary), maroon-on-cream, gold-on-green, cream-on-charcoal, maroon-transparent, gold-transparent — each at 500/1000px. Plus brand-guidelines.pdf, all-logos-preview.pdf, all-logos-source.ai, and README.md documenting colors (#47121d maroon, #c39a2d gold, #fcf6ed cream, #1e4030 green) and gotchas. Favicons (favicon.svg/-32.png/-192.png) are derived from gold-on-maroon.
 - `_config.yml` — Jekyll config excluding .md files and docs/ from build
 - `.nojekyll` — Marker file for GitHub Pages
 - `docs/website-summary.md` — Comprehensive summary of the entire website
