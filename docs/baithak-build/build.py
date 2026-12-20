@@ -1,57 +1,25 @@
 #!/usr/bin/env python3
-"""Assemble baithak.html. Notation markup is embedded verbatim from the original
-notation HTML files; only CSS classes / <span class="bt"> wrappers are ADDED
-(no text is changed, removed or reordered). verify.py checks that."""
-import re, html, pathlib
+"""Assemble baithak.html from the md notation sources (source of truth).
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-NOTES = ROOT / 'assets/baithak/notes'
+sources/*.md  --render_notation.py-->  assets/baithak/notes/*.html  (downloads)
+                                   -->  notation blocks inside baithak.html
+Every md line is rendered with its text unchanged; verify.py proves it."""
+import html, pathlib, sys
 
-def load_nt(fname):
-    s = (NOTES / fname).read_text(encoding='utf-8')
-    inner = s.split('<div class="nt">', 1)[1]
-    assert inner.rstrip().endswith('</div></body></html>')
-    inner = inner.rstrip()[:-len('</div></body></html>')]
-    return inner.strip('\n')
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+import render_notation as RN
 
-def enhance(nt):
-    """Add presentation hooks only."""
-    def row(m):
-        full = m.group(0)
-        wm = re.search(r'<span class="w( e)?" style="[^"]*">(.*?)</span>', full)
-        wtxt = wm.group(2)
-        cls = 'l'
-        if wtxt and not re.match(r'\(\d+\)', wtxt):
-            cls = 'l sah'
-        full = full.replace('<div class="l">', f'<div class="{cls}">', 1)
-        # (n) beat marker at start of the .w cell
-        full = re.sub(r'(<span class="w"[^>]*>)\((\d+)\)', r'\1<span class="bt">(\2)</span>', full, count=1)
-        return full
-    nt = re.sub(r'<div class="l">.*?</div>(?=\n|$)', row, nt)
-
-    def itag(m):
-        txt = m.group(1)
-        if re.fullmatch(r'\d+,?\s*', txt):
-            return f'<i class="ck">{txt}</i>'
-        if re.fullmatch(r'_\s*', txt):
-            return f'<i class="hold">{txt}</i>'
-        return m.group(0)
-    nt = re.sub(r'<i>([^<]*)</i>', itag, nt)
-    # group consecutive rows (no heading / gap between) into .blk wrappers so columns never split them
-    out, run = [], []
-    def flush():
-        if run:
-            out.append('<div class="blk">'); out.extend(run); out.append('</div>'); run.clear()
-    for line in nt.split('\n'):
-        if line.startswith('<div class="l'):
-            run.append(line)
-        else:
-            flush(); out.append(line)
-    flush()
-    return '\n'.join(out)
-
-EKTAL = enhance(load_nt('Durga-ektal-notation.html'))
-TEEN = enhance(load_nt('Durga-teen-taal-notation.html'))
+PIECES = {  # key -> md source in sources/
+    'ektal': 'Durga-ektal-notation.md',
+    'teen': 'Durga-teen-taal-notation.md',
+}
+DOCS = {k: RN.parse((HERE / 'sources' / f).read_text(encoding='utf-8')) for k, f in PIECES.items()}
+for k, f in PIECES.items():   # regenerate the downloadable standalone notation files
+    (ROOT / 'assets/baithak/notes' / f.replace('.md', '.html')).write_text(RN.standalone(DOCS[k]), encoding='utf-8')
+EKTAL = RN.fragment(DOCS['ektal'])
+TEEN = RN.fragment(DOCS['teen'])
 
 ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>'
 ICON_PLAY = '<svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>'
@@ -96,32 +64,23 @@ def disabled_btns(kind):
         return f'<div class="btn-row"><span class="btn" aria-disabled="true">{ICON_DL}Download audio</span></div>'
     return f'<div class="btn-row"><span class="btn ghost" aria-disabled="true">{ICON_DL}Download swar notes</span></div>'
 
-KEY_COMMON = '''<li><span class="sw">sa&prime;</span> <span class="sw">ri&prime;</span> &mdash; <b>taar</b> (upper octave)</li>
-            <li><span class="sw">ḍha</span> <span class="sw">ṗa</span> (dot underneath) &mdash; <b>mandra</b> (lower octave)</li>
-            <li>no mark &mdash; <b>madhya</b> (middle octave)</li>
-            <li><span class="sw">_</span> &mdash; the note is held for one beat</li>
-            <li><span class="sw">,</span> after a swar &mdash; finger movement changes</li>
-            <li><span class="sw">ri-ri</span> &mdash; two fast notes</li>
-            <li><span class="sw">(n)</span> before a swar &mdash; it lands on taal beat <i>n</i></li>
-            <li><span class="sw">1 2 3 4 5</span> &mdash; chikari strokes</li>
-            <li><span class="sw">m:ss</span> (left column) &mdash; time in the recording where the line begins</li>'''
-
-def key(taal_line, facts):
+def key(doc, taal_line):
+    """the md's own legend, verbatim, plus conventions from guruji's format"""
     return f'''<div class="key">
           <h4>How to read the notation</h4>
-          <ul>
-            {KEY_COMMON}
-            <li>{taal_line}</li>
+          <div class="md-legend">
+{RN.legend_html(doc)}
+          </div>
+          <ul class="also">
+            <li><span class="sw">(n)</span> before a swar &mdash; that swar lands on taal beat <i>n</i> &middot; {taal_line}</li>
+            <li><span class="sw ck">1 2 3 4 5</span> (gold digits) &mdash; chikari strokes</li>
+            <li><span class="sw ly">Italic text</span> &mdash; sahitya (the sung words)</li>
+            <li><span class="sw">m:ss</span> (left column) &mdash; time in the recording where the line begins</li>
           </ul>
-          <p class="facts">{facts}</p>
         </div>'''
 
-KEY_EKTAL = key(
-    'Ektal &mdash; 12 beats per cycle. Italic lines are <b>sahitya</b> (lyrics).',
-    '<b>Sa</b> = C&sharp; &middot; only <b>sa ri ma pa dha</b> (no ga, no ni) &middot; one Ektal cycle &asymp; 8.3&nbsp;s (150 beats per minute) &middot; the singer is one octave lower than the sitar')
-KEY_TEEN = key(
-    'Teen Taal &mdash; 16 beats per cycle.',
-    '<b>Sa</b> = C&sharp; &middot; only <b>sa ri ma pa dha</b> (no ga, no ni) &middot; one cycle &asymp; 5.3&nbsp;s (16 beats, fast Teen Taal) &middot; no voice in this recording')
+KEY_EKTAL = key(DOCS['ektal'], 'Ektal: 12 beats per cycle')
+KEY_TEEN = key(DOCS['teen'], 'Teen Taal: 16 beats per cycle')
 
 def tab_btn(n, pid, label, selected=False):
     return f'<button type="button" role="tab" class="bk-tab" id="tab-{pid}" data-panel="{pid}" aria-controls="panel-{pid}" aria-selected="{"true" if selected else "false"}" tabindex="{0 if selected else -1}"><span class="num" aria-hidden="true">{n}</span>{label}</button>'

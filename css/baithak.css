@@ -284,97 +284,63 @@ main { flex: 1; }
   font-family: var(--mono); font-size: 0.86em; color: var(--maroon);
   background: rgba(107, 15, 26, 0.07); padding: 0 5px; border-radius: 3px;
 }
-.facts { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border-gold); color: var(--text-muted); font-size: 0.9rem; }
-.facts b { color: var(--maroon-dark); font-weight: 600; }
+.key .md-legend { font-size: 0.92rem; }
+.key .md-legend p { margin: 2px 0; }
+.key .md-legend b { color: var(--maroon-dark); font-weight: 600; }
+.key .also { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border-gold); font-size: 0.9rem; color: var(--text-muted); }
+.key .sw.ck { color: #b38f2c; }
+.key .sw.ly { font-family: 'Lora', Georgia, serif; font-style: italic; color: var(--deep-red); }
 
 /* ==========================================================================
-   Notation (embedded verbatim from the original notation HTML, restyled).
-   Original structure:  .nt > (.h heading | .g gap | .l row > .t time, .w word, .n > b > i swar)
+   Notation -- rendered from the md (source of truth) by render_notation.py.
+   One .l per md line, text identical to the md; spans only add colour:
+   .p (indent+time column) .c (swars) .t time .bt (n) beat .ck chikari
+   .hd _ hold .ly sahitya .xi extra (staircase) indent   .h heading  .g gap
    ========================================================================== */
 .notation {
-  font-family: var(--mono);
-  font-size: 0.86rem;
-  line-height: 1.5;
   background: var(--warm-white);
   border: 1px solid var(--border-gold);
   border-radius: 10px;
   padding: 18px 20px 20px;
-  color: #2a1a14;
   overflow-x: auto;
 }
-.notation .nt { display: block; }
-
+.notation .nt {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #2a1a14;
+}
 .notation .h {
   font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 700; font-size: 1.02rem;
+  font-weight: 700; font-size: 1.05rem;
   color: var(--maroon);
-  margin: 18px 0 6px;
+  margin: 16px 0 4px;
   padding: 3px 12px;
   background: linear-gradient(90deg, rgba(201, 168, 76, 0.22), rgba(201, 168, 76, 0));
   border-left: 3px solid var(--gold);
   border-radius: 2px;
-  break-after: avoid;
-  position: relative;
 }
 .notation .nt > .h:first-child { margin-top: 0; }
-
-.notation .g { height: 0.9em; }
-.notation .blk { break-inside: avoid; }
-
-.notation .l {
-  display: flex; flex-wrap: wrap; align-items: baseline;
-  padding: 1px 0 1px 2px;
-  border-radius: 4px;
-}
+.notation .g { height: 0.55em; }
+.notation .l { display: flex; align-items: baseline; border-radius: 4px; }
 .notation .l:hover { background: rgba(201, 168, 76, 0.10); }
+.notation .p { flex: 0 0 auto; white-space: pre; }
+.notation .c { flex: 1 1 0; min-width: 0; white-space: pre-wrap; }
+.notation .c span { white-space: pre; }   /* wrap only at spaces, never inside ma-ma */
+.notation .t { color: #9a7b1f; font-weight: 600; font-variant-numeric: tabular-nums; }
+.notation .bt { color: #9a7b1f; font-weight: 600; }
+.notation .ck { color: #b38f2c; }
+.notation .hd { color: #a89677; }
+.notation .ly { font-family: 'Lora', Georgia, serif; font-style: italic; color: var(--deep-red); }
 
-.notation .t {
-  flex: 0 0 5.2ch; white-space: pre;
-  color: #9a7b1f; font-size: 0.82em; font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.notation .w {
-  flex: 0 0 calc(var(--ww) + 3ch);
-  white-space: pre;
-  color: var(--maroon-dark); font-weight: 600;
-}
-.notation .w.e { flex-basis: 0; width: 0; overflow: hidden; }
-.notation .l.sah .w {
-  /* lyric rows (sahitya) — serif italic for readability */
-  font-family: 'Lora', Georgia, serif; font-style: italic; font-weight: 500;
-  color: var(--deep-red); white-space: normal; flex: 1 1 auto;
-}
-.notation .l.sah .n { flex: 0 0 auto; }
-
-.notation .n { display: flex; flex-wrap: wrap; flex: 1 1 0; min-width: 20ch; }
-.notation .n b { display: flex; flex-wrap: wrap; font-weight: 400; }
-.notation .n i { font-style: normal; white-space: pre; color: #2a1a14; }
-.notation .n b + b { margin-left: 0.9ch; }                 /* subtle gap between note groups */
-
-.notation .bt { color: #9a7b1f; font-weight: 600; }       /* (n) taal-beat marker */
-.notation i.ck { color: #b99a3e; }                         /* chikari strokes: 1 2 3 4 5 */
-.notation i.hold { color: #b8a98c; }                       /* _ = held beat */
-
-/* Wide screens: flow long notations into two columns, like the printed original */
-@media (min-width: 1100px) {
-  .notation .nt { columns: 2; column-gap: 36px; column-rule: 1px solid rgba(201, 168, 76, 0.35); }
-  .notation .h, .notation .l { break-inside: avoid; }
-}
-
-/* Narrow screens: sahitya sits above its swars, as in the original mobile layout */
+/* Phones: slimmer time column (md's leading spaces hidden -- text unchanged),
+   compressed staircase indent; long lines wrap inside the swar column */
 @media (max-width: 700px) {
-  .notation { font-size: 0.8rem; padding: 14px 12px 16px; }
-  .notation .l { padding-left: 0; }
-  .notation .t { flex-basis: 5ch; }
-  /* swar rows: time | beat+first swar | remaining swars wrap inside their own column */
-  .notation .l:not(.sah) { flex-wrap: nowrap; }
-  .notation .l:not(.sah) .w { flex: 0 0 calc(var(--ww) + 1ch); }
-  .notation .l:not(.sah) .n { min-width: 0; }
-  .notation .w.e { display: none; }
-  /* lyric rows: lyrics take the full line, any trailing counts drop beneath */
-  .notation .l.sah .w { flex: 1 1 calc(100% - 5ch); }
-  .notation .l.sah .n { flex: 0 0 100%; margin-left: 5ch; min-width: 0; }
-  .notation .l.sah .n:empty { display: none; }
+  .notation { padding: 14px 10px 16px; }
+  .notation .nt { font-size: 0.78rem; }
+  .notation .p { flex: 0 0 5.5ch; }
+  .notation .p .in { display: none; }
+  .notation .xi { font-size: 0.4em; }
 }
 
 /* ---------- Footer ---------- */
@@ -411,5 +377,6 @@ main { flex: 1; }
   .bk-panel[hidden] { display: block !important; }
   .piece { box-shadow: none; border: none; page-break-inside: auto; }
   .notation { border: none; font-size: 9.5px; overflow: visible; }
-  .notation .nt { columns: 3; column-gap: 12px; }
+  .notation .nt { font-size: 9.5px; line-height: 1.4; }
+  .notation .h, .notation .l { break-inside: avoid; }
 }
