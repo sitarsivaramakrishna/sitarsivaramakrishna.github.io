@@ -17,7 +17,7 @@ Panel element ids are `panel-<name>` (not the bare hash) so opening a deep link 
 
 | # | Tab | Audio | Swar notes |
 |---|-----|-------|------------|
-| 1 | Shakti Sahita Ganapatim | yes | coming soon |
+| 1 | Shakti Sahita Ganapatim | yes | yes (Dadra; md from swar.txt + audio alignment) |
 | 2 | Raag Durga | 2 pieces: *Jai jai durge mata* (Ektal, sitar + voice), *Teen Taal* (sitar + tabla) | yes, both |
 | 3 | Shiv Kailash | yes | coming soon |
 | 4 | Bhagyada Lakshmi | coming soon | coming soon |

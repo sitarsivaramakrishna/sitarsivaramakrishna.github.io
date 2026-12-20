@@ -12,6 +12,7 @@ sys.path.insert(0, str(HERE))
 import render_notation as RN
 
 PIECES = {  # key -> md source in sources/
+    'ganapatim': 'Shakti-Sahita-Ganapatim-notation.md',
     'ektal': 'Durga-ektal-notation.md',
     'teen': 'Durga-teen-taal-notation.md',
 }
@@ -20,6 +21,7 @@ for k, f in PIECES.items():   # regenerate the downloadable standalone notation 
     (ROOT / 'assets/baithak/notes' / f.replace('.md', '.html')).write_text(RN.standalone(DOCS[k]), encoding='utf-8')
 EKTAL = RN.fragment(DOCS['ektal'])
 TEEN = RN.fragment(DOCS['teen'])
+GANAPATIM = RN.fragment(DOCS['ganapatim'])
 
 ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>'
 ICON_PLAY = '<svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>'
@@ -64,7 +66,7 @@ def disabled_btns(kind):
         return f'<div class="btn-row"><span class="btn" aria-disabled="true">{ICON_DL}Download audio</span></div>'
     return f'<div class="btn-row"><span class="btn ghost" aria-disabled="true">{ICON_DL}Download swar notes</span></div>'
 
-def key(doc, taal_line):
+def key(doc, taal_line, chikari=True):
     """the md's own legend, verbatim, plus conventions from guruji's format"""
     return f'''<div class="key">
           <h4>How to read the notation</h4>
@@ -73,7 +75,7 @@ def key(doc, taal_line):
           </div>
           <ul class="also">
             <li><span class="sw">(n)</span> before a swar &mdash; that swar lands on taal beat <i>n</i> &middot; {taal_line}</li>
-            <li><span class="sw ck">1 2 3 4 5</span> (gold digits) &mdash; chikari strokes</li>
+            {'<li><span class="sw ck">1 2 3 4 5</span> (gold digits) &mdash; chikari strokes</li>' if chikari else ''}
             <li><span class="sw ly">Italic text</span> &mdash; sahitya (the sung words)</li>
             <li><span class="sw">m:ss</span> (left column) &mdash; time in the recording where the line begins</li>
           </ul>
@@ -81,6 +83,7 @@ def key(doc, taal_line):
 
 KEY_EKTAL = key(DOCS['ektal'], 'Ektal: 12 beats per cycle')
 KEY_TEEN = key(DOCS['teen'], 'Teen Taal: 16 beats per cycle')
+KEY_GANAPATIM = key(DOCS['ganapatim'], 'Dadra: 6 beats per cycle; every swar line starts on sam', chikari=False)
 
 def tab_btn(n, pid, label, selected=False):
     return f'<button type="button" role="tab" class="bk-tab" id="tab-{pid}" data-panel="{pid}" aria-controls="panel-{pid}" aria-selected="{"true" if selected else "false"}" tabindex="{0 if selected else -1}"><span class="num" aria-hidden="true">{n}</span>{label}</button>'
@@ -140,15 +143,20 @@ PAGE = f'''<!DOCTYPE html>
         <div class="bk-panel-head">
           <h2>Shakti Sahita Ganapatim</h2>
           <div class="bk-ornament" aria-hidden="true">&#10045;</div>
-          <p>Recording and swar notes</p>
+          <p>Raag Shankarabharanam &middot; Dadra &middot; sitar and voice</p>
         </div>
         <article class="piece"><div class="piece-body">
           <h3 class="block-title">Listen</h3>
           {player('assets/baithak/audio/shakti-sahita-ganapatim.mp3', 'Shakti Sahita Ganapatim', '3:14')}
           <div class="btn-row">{dl_audio('assets/baithak/audio/shakti-sahita-ganapatim.mp3', 'Shakti-Sahita-Ganapatim.mp3', '3.9 MB')}</div>
           <h3 class="block-title">Swar notes</h3>
-          {soon_notes()}
-          {disabled_btns('notes')}
+          <div class="btn-row" style="margin:0 0 16px">{dl_notes('assets/baithak/notes/Shakti-Sahita-Ganapatim-notation.html', 'Shakti-Sahita-Ganapatim-notation.html')}</div>
+          {KEY_GANAPATIM}
+          <div class="notation" role="region" aria-label="Swar notation, Shakti Sahita Ganapatim" tabindex="0">
+            <div class="nt">
+{GANAPATIM}
+            </div>
+          </div>
         </div></article>
       </div>
     </section>
