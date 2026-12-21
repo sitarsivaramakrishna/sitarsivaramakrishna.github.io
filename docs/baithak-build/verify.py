@@ -12,7 +12,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 import verify_notation_html as V
 
-SOURCES = ['Shakti-Sahita-Ganapatim-notation.md', 'Durga-ektal-notation.md', 'Durga-teen-taal-notation.md']  # page order
+SOURCES = ['Shakti-Sahita-Ganapatim-notation.md', 'Durga-ektal-notation.md', 'Durga-teen-taal-notation.md', 'Shiv-Kailash-notation.md']  # page order
 
 page = (ROOT / 'baithak.html').read_text(encoding='utf-8')
 blocks = re.findall(r'<div class="nt">\n(.*?)\n\s*</div>\n\s*</div>', page, re.S)

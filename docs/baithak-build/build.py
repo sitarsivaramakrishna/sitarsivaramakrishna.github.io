@@ -13,6 +13,7 @@ import render_notation as RN
 
 PIECES = {  # key -> md source in sources/
     'ganapatim': 'Shakti-Sahita-Ganapatim-notation.md',
+    'shiv': 'Shiv-Kailash-notation.md',
     'ektal': 'Durga-ektal-notation.md',
     'teen': 'Durga-teen-taal-notation.md',
 }
@@ -22,6 +23,7 @@ for k, f in PIECES.items():   # regenerate the downloadable standalone notation 
 EKTAL = RN.fragment(DOCS['ektal'])
 TEEN = RN.fragment(DOCS['teen'])
 GANAPATIM = RN.fragment(DOCS['ganapatim'])
+SHIV = RN.fragment(DOCS['shiv'])
 
 ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>'
 ICON_PLAY = '<svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>'
@@ -83,6 +85,7 @@ def key(doc, taal_line, chikari=True):
 
 KEY_EKTAL = key(DOCS['ektal'], 'Ektal: 12 beats per cycle')
 KEY_TEEN = key(DOCS['teen'], 'Teen Taal: 16 beats per cycle')
+KEY_SHIV = key(DOCS['shiv'], 'Rupak: 7 beats per cycle (3 + 2 + 2)', chikari=False)
 KEY_GANAPATIM = key(DOCS['ganapatim'], 'Dadra: 6 beats per cycle; every swar line starts on sam', chikari=False)
 
 def tab_btn(n, pid, label, selected=False):
@@ -218,15 +221,20 @@ PAGE = f'''<!DOCTYPE html>
         <div class="bk-panel-head">
           <h2>Shiv Kailash</h2>
           <div class="bk-ornament" aria-hidden="true">&#10045;</div>
-          <p>Recording and swar notes</p>
+          <p>Rupak taal &middot; sitar and voice</p>
         </div>
         <article class="piece"><div class="piece-body">
           <h3 class="block-title">Listen</h3>
           {player('assets/baithak/audio/shiv-kailash.mp3', 'Shiv Kailash', '5:30')}
           <div class="btn-row">{dl_audio('assets/baithak/audio/shiv-kailash.mp3', 'Shiv-Kailash.mp3', '6.6 MB')}</div>
           <h3 class="block-title">Swar notes</h3>
-          {soon_notes()}
-          {disabled_btns('notes')}
+          <div class="btn-row" style="margin:0 0 16px">{dl_notes('assets/baithak/notes/Shiv-Kailash-notation.html', 'Shiv-Kailash-notation.html')}</div>
+          {KEY_SHIV}
+          <div class="notation" role="region" aria-label="Swar notation, Shiv Kailash" tabindex="0">
+            <div class="nt">
+{SHIV}
+            </div>
+          </div>
         </div></article>
       </div>
     </section>
