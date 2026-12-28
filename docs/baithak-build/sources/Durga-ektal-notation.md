@@ -1,10 +1,8 @@
 # Durga – "Jai jai durge mata" (Ektal) – full notation 0:00–6:11
 
-**How to read:** sa' ri' = taar (high) · ḍha p̣a ṃa (dot under) = mandra (low) · no mark = madhya · _ = note held one beat · , = finger movement changes · ri-ri = two fast notes · / = new group · time = m:ss (start of line)  
-**Grid:** every note is a 3-letter block (sa␣ ri␣ dha sa' ḍha), a pair like ri-ri takes 2 blocks, a comma adds 1 letter, so similar lines line up  
 **Marks:** ⚠ = my re-check hears something different (your note is kept) · (?) = small doubt, please check by ear  
-**Facts:** Sa = C# · only sa ri ma pa dha (no ga, no ni) · 1 Ektal cycle ≈ 8.3 s · the singer is one octave lower than the sitar  
-150 beats per minute
+**Facts:** **Raag Durga** · arohi: sa ri ma pa dha sa' · avarohi: sa' dha pa ma ri sa · **Ektal** = 12 beats per cycle · play at 160 beats per minute
+
 ```
 Singing (sthayi)
     0:08   Jai jai jai durge mata...

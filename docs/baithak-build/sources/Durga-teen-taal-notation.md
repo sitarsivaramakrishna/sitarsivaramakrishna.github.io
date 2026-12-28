@@ -1,9 +1,7 @@
 # Durga – teen taal piece (sitar + tabla, no voice) – full notation 0:00–3:47
 
-**How to read:** sa' = taar (high) · ḍha (dot under) = mandra (low) · no mark = madhya · _ = note held one beat · , = finger movement changes · ri-ri = two fast notes · time = m:ss (start of line)
-**Grid:** every note is a 3-letter block (sa␣ ri␣ dha sa'), a pair like ri-ri takes 2 blocks, a comma adds 1 letter, so similar lines line up
 **Marks:** ⚠ = machine analysis of the recording hears something different (your note is kept) · (?) = small doubt, please check by ear
-**Facts:** Sa = C# · only sa ri ma pa dha (no ga, no ni) · 1 cycle ≈ 5.3 s (16 beats, fast teentaal) · no voice in this recording · (?) analysis says each mukhda cycle starts on a mandra-sounding ḍha
+**Facts:** **Raag Durga** · arohi: sa ri ma pa dha sa' · avarohi: sa' dha pa ma ri sa · **Teen Taal** = 16 beats per cycle · play at 160 beats per minute · (?) analysis says each mukhda cycle starts on a mandra-sounding ḍha
 
 ```
 Sitar (gat – mukhda ×4)

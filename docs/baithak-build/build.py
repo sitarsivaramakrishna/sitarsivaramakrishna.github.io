@@ -43,8 +43,11 @@ def player(src, title, dur):
             <div class="p-extras">
               <span class="p-skip" role="group" aria-label="Skip"><button type="button" data-skip="-10">&minus;10s</button><button type="button" data-skip="10">+10s</button></span>
               <span class="p-speed" role="group" aria-label="Playback speed">Speed
-                <button type="button" data-rate="0.5" aria-pressed="false">0.5&times;</button>
                 <button type="button" data-rate="0.75" aria-pressed="false">0.75&times;</button>
+                <button type="button" data-rate="0.8" aria-pressed="false">0.8&times;</button>
+                <button type="button" data-rate="0.85" aria-pressed="false">0.85&times;</button>
+                <button type="button" data-rate="0.9" aria-pressed="false">0.9&times;</button>
+                <button type="button" data-rate="0.95" aria-pressed="false">0.95&times;</button>
                 <button type="button" data-rate="1" aria-pressed="true">1&times;</button>
               </span>
             </div>
@@ -68,25 +71,18 @@ def disabled_btns(kind):
         return f'<div class="btn-row"><span class="btn" aria-disabled="true">{ICON_DL}Download audio</span></div>'
     return f'<div class="btn-row"><span class="btn ghost" aria-disabled="true">{ICON_DL}Download swar notes</span></div>'
 
-def key(doc, taal_line, chikari=True):
-    """the md's own legend, verbatim, plus conventions from guruji's format"""
+def key(doc):
+    """the piece's own Facts line from its md header"""
     return f'''<div class="key">
-          <h4>How to read the notation</h4>
           <div class="md-legend">
 {RN.legend_html(doc)}
           </div>
-          <ul class="also">
-            <li><span class="sw">(n)</span> before a swar &mdash; that swar lands on taal beat <i>n</i> &middot; {taal_line}</li>
-            {'<li><span class="sw ck">1 2 3 4 5</span> (gold digits) &mdash; chikari strokes</li>' if chikari else ''}
-            <li><span class="sw ly">Italic text</span> &mdash; sahitya (the sung words)</li>
-            <li><span class="sw">m:ss</span> (left column) &mdash; time in the recording where the line begins</li>
-          </ul>
         </div>'''
 
-KEY_EKTAL = key(DOCS['ektal'], 'Ektal: 12 beats per cycle')
-KEY_TEEN = key(DOCS['teen'], 'Teen Taal: 16 beats per cycle')
-KEY_SHIV = key(DOCS['shiv'], 'Rupak: 7 beats per cycle (3 + 2 + 2)', chikari=False)
-KEY_GANAPATIM = key(DOCS['ganapatim'], 'Dadra: 6 beats per cycle; every swar line starts on sam', chikari=False)
+KEY_EKTAL = key(DOCS['ektal'])
+KEY_TEEN = key(DOCS['teen'])
+KEY_SHIV = key(DOCS['shiv'])
+KEY_GANAPATIM = key(DOCS['ganapatim'])
 
 def tab_btn(n, pid, label, selected=False):
     return f'<button type="button" role="tab" class="bk-tab" id="tab-{pid}" data-panel="{pid}" aria-controls="panel-{pid}" aria-selected="{"true" if selected else "false"}" tabindex="{0 if selected else -1}"><span class="num" aria-hidden="true">{n}</span>{label}</button>'
@@ -126,6 +122,13 @@ PAGE = f'''<!DOCTYPE html>
       <p class="bk-invocation">|| Sri Gurubhyo Namaha ||</p>
     </div>
   </header>
+
+  <section class="bk-howto" aria-labelledby="howto-title">
+    <div class="wrap">
+      <h2 id="howto-title">How to read the notation</h2>
+      {RN.howto_html()}
+    </div>
+  </section>
 
   <div class="bk-tabbar">
     <div class="wrap">

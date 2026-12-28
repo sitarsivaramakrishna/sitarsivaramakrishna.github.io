@@ -83,6 +83,24 @@ a { color: var(--maroon); }
 }
 .bk-invocation { margin-top: 14px; font-size: 0.9rem; color: var(--gold-light); letter-spacing: 0.06em; }
 
+/* ---------- How to read the notation (common to every tab) ---------- */
+.bk-howto { background: var(--warm-white); padding: 16px 0 14px; font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+.bk-howto .wrap { max-width: 1000px; }
+.bk-howto h2 {
+  font-family: 'Playfair Display', Georgia, serif; font-size: 0.92rem; color: var(--maroon);
+  letter-spacing: 0.04em; margin-bottom: 6px; text-align: center;
+}
+.bk-howto ul { list-style: none; columns: 2 330px; column-gap: 28px; }
+.bk-howto li { padding-left: 13px; position: relative; break-inside: avoid; margin: 1px 0; }
+.bk-howto li::before { content: '\273F'; position: absolute; left: 0; color: var(--gold); font-size: 0.62rem; top: 0.25em; }
+.bk-howto strong { color: var(--maroon-dark); }
+.bk-howto .sw {
+  font-family: var(--mono); font-size: 0.92em; color: var(--maroon);
+  background: rgba(107, 15, 26, 0.07); padding: 0 4px; border-radius: 3px;
+}
+.bk-howto .sw.ck { color: #b38f2c; }
+.bk-howto .sw.ly { font-family: 'Lora', Georgia, serif; font-style: italic; color: var(--deep-red); }
+
 /* ---------- Tabs ---------- */
 .bk-tabbar {
   position: sticky; top: 0; z-index: 20;
@@ -239,10 +257,10 @@ main { flex: 1; }
 .p-seek::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); border: 2px solid var(--maroon); }
 
 .p-extras { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-gold); font-size: 0.85rem; color: var(--text-muted); }
-.p-speed { display: inline-flex; align-items: center; gap: 4px; }
+.p-speed { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .p-speed button {
   font: inherit; font-size: 0.8rem; font-weight: 600;
-  min-width: 44px; padding: 3px 8px;
+  min-width: 42px; padding: 3px 7px;
   border-radius: 999px; border: 1px solid var(--border-gold);
   background: #fff; color: var(--maroon); cursor: pointer;
 }
@@ -254,6 +272,11 @@ main { flex: 1; }
 }
 .p-skip button:hover, .p-speed button:hover { border-color: var(--maroon); }
 .p-skip { display: inline-flex; gap: 4px; }
+@media (max-width: 480px) {
+  .player { padding: 14px 12px 10px; }
+  .p-speed { gap: 3px; flex: 1 1 100%; }
+  .p-speed button { min-width: 0; padding: 3px 5px; font-size: 0.72rem; letter-spacing: -0.01em; }
+}
 
 /* ---------- Placeholder (coming soon) ---------- */
 .soon {
@@ -276,20 +299,10 @@ main { flex: 1; }
   margin-bottom: 16px;
   font-size: 0.93rem;
 }
-.key h4 { font-size: 0.95rem; color: var(--maroon); margin-bottom: 6px; letter-spacing: 0.04em; }
-.key ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 3px 22px; }
-.key li { padding-left: 14px; position: relative; }
-.key li::before { content: '\273F'; position: absolute; left: 0; color: var(--gold); font-size: 0.7rem; top: 0.2em; }
-.key code, .key .sw {
-  font-family: var(--mono); font-size: 0.86em; color: var(--maroon);
-  background: rgba(107, 15, 26, 0.07); padding: 0 5px; border-radius: 3px;
-}
 .key .md-legend { font-size: 0.92rem; }
 .key .md-legend p { margin: 2px 0; }
 .key .md-legend b { color: var(--maroon-dark); font-weight: 600; }
-.key .also { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border-gold); font-size: 0.9rem; color: var(--text-muted); }
-.key .sw.ck { color: #b38f2c; }
-.key .sw.ly { font-family: 'Lora', Georgia, serif; font-style: italic; color: var(--deep-red); }
+.key .md-legend strong { color: var(--maroon); font-weight: 700; }
 
 /* ==========================================================================
    Notation -- rendered from the md (source of truth) by render_notation.py.

@@ -1,8 +1,7 @@
 # Shakti Sahita Ganapatim – Raag Shankarabharanam (Dadra) – full notation 0:00–3:14
 
-**How to read:** (1) = the line starts on sam (beat 1 of Dadra) · _ = note held one beat · , = finger movement changes · time = m:ss (start of line) · octaves (taar / mandra) are not marked yet
 **Marks:** (?) = analysis note, please check by ear (md only, never in the html)
-**Facts:** Sa = C# · Raag Shankarabharanam: sa ri ga ma pa dha ni, all shuddha · Dadra = 6 beats per cycle · a pallavi / charanam line lasts ≈ 4.6 s · the voice sounds one octave above the sitar · ends on a long sa at ≈ 3:01 · (?) analysis: 1 Dadra cycle ≈ 2.3 s (≈ 157 beats per minute), so a line = 2 cycles
+**Facts:** **Raag Shankarabharanam** · arohi: sa ri ga ma pa dha ni sa' · avarohi: sa' ni dha pa ma ga ri sa · **Dadra** = 6 beats per cycle · play at 70 beats per minute
 
 ```
 Intro (alap, free rhythm)

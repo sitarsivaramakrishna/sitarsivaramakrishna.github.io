@@ -1,8 +1,7 @@
 # Shiv Kailash – Rupak taal – full notation 0:00–5:30
 
-**How to read:** (1) / (4) = the line starts on that beat of Rupak (beat 1 = sam) · _ = note held one beat · , = finger movement changes · time = m:ss (start of line) · octaves (taar / mandra) are not marked yet
 **Marks:** (?) = analysis note, please check by ear (md only, never in the html)
-**Facts:** Sa = C# · Rupak = 7 beats per cycle (3 + 2 + 2) · 1 cycle ≈ 2.8 s (1 beat ≈ 0.4 s, 150 beats per minute) · the voice sounds one octave below the sitar · ends on a long sa at ≈ 5:16
+**Facts:** **Raag Bilawal** (arohi) and **Raag Khamaj** (avarohi) · arohi: sa ri ga ma pa dha ni sa' · avarohi: sa' n̲i̲ dha pa ma ga ri sa · **Rupak** = 7 beats per cycle (3 + 2 + 2) · play at 150 beats per minute
 
 ```
 Sitar (opening)

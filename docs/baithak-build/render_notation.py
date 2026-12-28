@@ -18,7 +18,7 @@ Analysis comments (⚠ ... / (?) ...) are md-only and are cut from the html
 
 Usage (CLI):  render_notation.py <notation.md> <out.html>
               -> standalone, self-contained HTML page (the downloadable file)
-As a module:  parse(md_text) / fragment(doc) / legend_html(doc) / standalone(doc)
+As a module:  parse(md_text) / fragment(doc) / legend_html(doc) / howto_html() / standalone(doc)
               (used by the sitarsiva.in baithak page builder)
 """
 import html as H
@@ -150,12 +150,37 @@ def fragment(doc: dict) -> str:
     return "\n".join(out)
 
 
+BOLD = re.compile(r"\*\*(.+?)\*\*")
+
+
 def legend_html(doc: dict) -> str:
+    """the md header lines (Facts ...); **x** in the md -> <strong>x</strong>"""
     rows = []
     for label, body in doc["legend"]:
         lab = f"<b>{H.escape(label)}:</b> " if label else ""
-        rows.append(f"<p>{lab}{H.escape(body, quote=False)}</p>")
+        txt = BOLD.sub(r"<strong>\1</strong>", H.escape(body, quote=False))
+        rows.append(f"<p>{lab}{txt}</p>")
     return "\n".join(rows)
+
+
+# How to read the notation -- the same for every piece, so it is NOT in the md
+# headers; shown once on the baithak page and at the top of every download.
+HOWTO = [
+    '<strong>Sa = C#</strong> for every piece',
+    '<span class="sw">(n)</span> before a swar &mdash; that swar lands on beat <i>n</i> of the taal (beat 1 = sam)',
+    '<span class="sw">sa\'</span> = taar (high) &middot; <span class="sw">\u1e0dha p\u0323a \u1e43a</span> (dot under) = mandra (low) &middot; no mark = madhya '
+    '(octaves are not marked yet in Shakti Sahita Ganapatim and Shiv Kailash)',
+    '<span class="sw">n\u0332i\u0332</span> (underlined) = komal',
+    '<span class="sw">_</span> = note held one beat &middot; <span class="sw">,</span> = finger movement changes',
+    '<span class="sw">ri-ri</span> = two fast notes &middot; <span class="sw">/</span> = new group',
+    '<span class="sw ck">1 2 3 4 5</span> (gold digits) = chikari strokes',
+    '<span class="sw ly">Italic text</span> = sahitya (the sung words)',
+    '<span class="sw">m:ss</span> (left column) = time in the recording where the line begins',
+]
+
+
+def howto_html() -> str:
+    return "<ul>\n" + "\n".join(f"<li>{x}</li>" for x in HOWTO) + "\n</ul>"
 
 
 NOTATION_CSS = """
@@ -189,13 +214,19 @@ body{margin:0;background:#FFFDF7;color:#2C2C2C;font:15px/1.6 Georgia,"Times New 
 .wrap{max-width:1000px;margin:0 auto;padding:22px 18px 40px}
 h1{font-size:1.35rem;line-height:1.3;color:#6B0F1A;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid #C9A84C}
 .leg{background:#FDF6E3;border-left:4px solid #C9A84C;border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 16px;font-size:.9rem}
-.leg p{margin:2px 0} .leg b{color:#6B0F1A}
+.leg p{margin:2px 0} .leg b,.leg strong{color:#6B0F1A}
+.how{border:1px dashed rgba(201,168,76,.7);border-radius:8px;padding:8px 14px;margin:0 0 12px;font-size:.78rem;color:#6B5B4F}
+.how h2{font-size:.85rem;color:#6B0F1A;margin:0 0 4px}
+.how ul{margin:0;padding:0 0 0 16px;columns:2 300px;column-gap:24px} .how li{margin:1px 0;break-inside:avoid}
+.how .sw{font-family:Menlo,"SF Mono",Consolas,monospace;font-weight:700;color:#2a1a14} .how .ck{color:#b38f2c}
+.how .ly{font-family:Georgia,serif;font-style:italic;font-weight:400;color:#8B1A2B}
 .box{background:#fff;border:1px solid rgba(201,168,76,.45);border-radius:10px;padding:14px 16px;overflow-x:auto}
 .ft{margin-top:14px;font-size:.8rem;color:#6B5B4F;text-align:center}
 @media (max-width:700px){.wrap{padding:14px 10px 30px}.box{padding:10px 8px}}
 @media (prefers-color-scheme:dark){
  body{background:#17100d;color:#e8dccb} h1{color:#e8c46a}
- .leg{background:#241a14;color:#e8dccb} .leg b{color:#e8c46a}
+ .leg{background:#241a14;color:#e8dccb} .leg b,.leg strong{color:#e8c46a}
+ .how{color:#cbbfae} .how h2{color:#e8c46a} .how .sw{color:#efe3d0} .how .ck{color:#c9a84c} .how .ly{color:#f2a3a3}
  .box{background:#1d1511;border-color:#5a4520}
  .nt{color:#efe3d0} .nt .h{color:#f0c96b;background:linear-gradient(90deg,rgba(201,168,76,.18),rgba(201,168,76,0))}
  .nt .t,.nt .bt{color:#d9b24f} .nt .ck{color:#c9a84c} .nt .hd{color:#8f8064} .nt .ly{color:#f2a3a3}
@@ -215,7 +246,8 @@ def standalone(doc: dict) -> str:
             "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
             "<meta name=\"robots\" content=\"noindex, nofollow\">"
             f"<title>{t}</title><style>{PAGE_CSS}{NOTATION_CSS}</style></head>\n<body><div class=\"wrap\">"
-            f"<h1>{t}</h1>\n<div class=\"leg\">\n{legend_html(doc)}\n</div>\n"
+            f"<h1>{t}</h1>\n<div class=\"how\"><h2>How to read the notation</h2>\n{howto_html()}\n</div>\n"
+            f"<div class=\"leg\">\n{legend_html(doc)}\n</div>\n"
             f"<div class=\"box\"><div class=\"nt\">\n{fragment(doc)}\n</div></div>\n"
             "<p class=\"ft\">SRK Academy of Music</p></div></body></html>\n")
 

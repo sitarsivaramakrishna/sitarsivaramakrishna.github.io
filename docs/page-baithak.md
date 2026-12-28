@@ -22,7 +22,7 @@ Panel element ids are `panel-<name>` (not the bare hash) so opening a deep link 
 | 3 | Shiv Kailash | yes | yes (Rupak, 7 beats) |
 | 4 | Bhagyada Lakshmi | coming soon | coming soon |
 
-Each audio has a custom player (play/pause, seek, ±10 s, 0.5×/0.75×/1× speed with pitch preserved)
+Each audio has a custom player (play/pause, seek, ±10 s, 0.75×/0.8×/0.85×/0.9×/0.95×/1× speed with pitch preserved)
 plus a native `<audio controls>` fallback without JS, and a **Download audio** button.
 Each available notation has a **Download swar notes** button that serves a standalone HTML generated from the md (identical text).
 Missing items show a "coming soon" placeholder with a disabled (non-link) button.
@@ -42,8 +42,11 @@ Each physical line in the md's ``` block becomes one html line whose visible tex
 spacing/staircase alignment). Spans only add colour: `.t` time, `.bt` (n) beat, `.ck` chikari,
 `.hd` `_`, `.ly` sahitya, `.xi` extra indent. Blank / `[SPACE]` lines = gaps; unindented lines = headings.
 ⚠ / (?) analysis comments and the md's "Marks" legend line are md-only (cut from html).
-The md legend (How to read / Grid / Facts) is shown verbatim, plus guruji's conventions
-((n) = taal beat, gold digits = chikari, italic = sahitya).
+Each md header has only `**Marks:**` (md-only) and `**Facts:**` (raag + taal in `**bold**`, arohi / avarohi,
+practice tempo; no timings). Facts is shown above each notation block; `**x**` -> bold.
+"How to read the notation" is the same for every piece, so it is NOT in the md: it lives in
+`render_notation.py` (`HOWTO`, incl. Sa = C#, komal = underlined n̲i̲) and is shown once between the header
+and the tabs, and at the top of every download. (Dec 28 2026: the per-tab legends and the "Grid" line were removed.)
 Phones: md leading spaces hidden and staircase indent compressed via CSS (text unchanged); long lines
 wrap only at spaces (tokens like `ma-ma` never split).
 
@@ -52,14 +55,14 @@ after a second `(n)` marker in a row (34 of 156 ektal lines) and turned p̣ (dot
 
 ## Updating notes after guruji edits an md
 ```sh
-cp ~/mine/Sitar/first_baithak/durga/Durga-*-notation.md docs/baithak-build/sources/
+cp ~/mine/Sitar/first_baithak/{durga,shakti_sahita_ganapatim,shiv_kailash}/*-notation.md docs/baithak-build/sources/
 python3 docs/baithak-build/build.py && python3 docs/baithak-build/verify.py   # must print BAITHAK: ALL OK
 ```
 
 ## Adding notes / audio for the remaining pieces
 1. Copy the audio to `assets/baithak/audio/<name>.mp3` and the md to `docs/baithak-build/sources/`.
 2. In `build.py` add it to `PIECES`, and for that tab replace `soon_notes()` / `soon_audio()` / `disabled_btns(...)`
-   with `player(...)`, `dl_audio(...)`, `dl_notes(...)`, `key(DOCS[...], ...)` and a `<div class="notation">` block
+   with `player(...)`, `dl_audio(...)`, `dl_notes(...)`, `key(DOCS[...])` and a `<div class="notation">` block
    (copy the Durga piece markup). Add the md to `SOURCES` in `verify.py` (page order). Rebuild + verify.
 
 ## Notes
