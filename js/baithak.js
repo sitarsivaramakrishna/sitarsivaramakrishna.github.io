@@ -70,6 +70,25 @@
     var dur = ui.querySelector('.p-dur');
     var speedBtns = ui.querySelectorAll('.p-speed button');
     var skipBtns = ui.querySelectorAll('.p-skip button');
+    var loopBtn = ui.querySelector('.p-loop');
+    var rounds = ui.querySelector('.p-rounds');
+    var round = 1, lastT = 0, userSeek = false;
+
+    // Loop mode: audio.loop repeats natively (keeps going with the screen locked);
+    // a wrap from the end back to the start counts as a new round.
+    function paintRounds() {
+      rounds.hidden = !audio.loop;
+      rounds.textContent = 'Round ' + round;
+    }
+    if (loopBtn) {
+      loopBtn.addEventListener('click', function () {
+        audio.loop = !audio.loop;
+        loopBtn.setAttribute('aria-pressed', audio.loop ? 'true' : 'false');
+        loopBtn.setAttribute('title', audio.loop ? 'Loop is on: click to stop repeating' : 'Loop: repeat continuously');
+        round = 1;
+        paintRounds();
+      });
+    }
 
     player.classList.add('is-enhanced');
     ui.hidden = false;
@@ -102,11 +121,21 @@
       audio.currentTime = 0;
       paintSeek();
     });
-    audio.addEventListener('timeupdate', paintSeek);
+    audio.addEventListener('timeupdate', function () {
+      var t = audio.currentTime, d = audio.duration || 0;
+      if (audio.loop && !userSeek && d && lastT > d - 2 && t < 2) { round++; paintRounds(); }
+      lastT = t;
+      paintSeek();
+    });
     audio.addEventListener('loadedmetadata', function () { dur.textContent = fmtDur(audio.duration); paintSeek(); });
     audio.addEventListener('durationchange', function () { if (audio.duration) dur.textContent = fmtDur(audio.duration); });
 
+    // manual seeks / skips never count as a new round (a native loop wrap leaves userSeek false)
+    audio.addEventListener('seeked', function () {
+      if (userSeek) { userSeek = false; lastT = audio.currentTime; }
+    });
     seek.addEventListener('input', function () {
+      userSeek = true;
       if (audio.duration) audio.currentTime = (seek.value / 1000) * audio.duration;
       paintSeek();
     });
@@ -120,6 +149,7 @@
     skipBtns.forEach(function (b) {
       b.addEventListener('click', function () {
         var d = audio.duration || Infinity;
+        userSeek = true;
         audio.currentTime = Math.max(0, Math.min(d, audio.currentTime + parseFloat(b.dataset.skip)));
       });
     });

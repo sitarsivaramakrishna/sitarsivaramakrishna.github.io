@@ -4,12 +4,15 @@
 sources/*.md  --render_notation.py-->  assets/baithak/notes/*.html  (downloads)
                                    -->  notation blocks inside baithak.html
 Every md line is rendered with its text unchanged; verify.py proves it."""
-import html, pathlib, sys
+import hashlib, html, pathlib, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 import render_notation as RN
+
+def ver(rel):  # cache-buster: changes whenever the file's content changes
+    return hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:8]
 
 PIECES = {  # key -> md source in sources/
     'ganapatim': 'Shakti-Sahita-Ganapatim-notation.md',
@@ -27,6 +30,7 @@ SHIV = RN.fragment(DOCS['shiv'])
 
 ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>'
 ICON_PLAY = '<svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>'
+ICON_LOOP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V10a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>'
 ICON_PAUSE = '<svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>'
 
 def player(src, title, dur):
@@ -35,9 +39,10 @@ def player(src, title, dur):
           <div class="p-ui" hidden>
             <div class="p-row">
               <button type="button" class="p-play" aria-label="Play">{ICON_PLAY}{ICON_PAUSE}</button>
+              <button type="button" class="p-loop" aria-pressed="false" aria-label="Loop (repeat continuously)" title="Loop: repeat continuously">{ICON_LOOP}</button>
               <div class="p-main">
                 <input type="range" class="p-seek" min="0" max="1000" step="1" value="0" aria-label="Seek &ndash; {title}">
-                <div class="p-time"><span class="p-cur">0:00</span><span class="p-dur">{dur}</span></div>
+                <div class="p-time"><span class="p-cur">0:00</span><span class="p-rounds" aria-live="polite" hidden></span><span class="p-dur">{dur}</span></div>
               </div>
             </div>
             <div class="p-extras">
@@ -107,7 +112,7 @@ PAGE = f'''<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/baithak.css">
+  <link rel="stylesheet" href="css/baithak.css?v={ver('css/baithak.css')}">
   <noscript><style>.bk-panel[hidden]{{display:block !important}} .bk-tabbar{{display:none}}</style></noscript>
 </head>
 <body>
@@ -270,7 +275,7 @@ PAGE = f'''<!DOCTYPE html>
     </div>
   </footer>
 
-  <script src="js/baithak.js"></script>
+  <script src="js/baithak.js?v={ver('js/baithak.js')}"></script>
 </body>
 </html>
 '''

@@ -22,7 +22,8 @@ Panel element ids are `panel-<name>` (not the bare hash) so opening a deep link 
 | 3 | Shiv Kailash | yes | yes (Rupak, 7 beats) |
 | 4 | Bhagyada Lakshmi | coming soon | coming soon |
 
-Each audio has a custom player (play/pause, seek, ±10 s, 0.75×/0.8×/0.85×/0.9×/0.95×/1× speed with pitch preserved)
+Each audio has a custom player (play/pause, loop toggle with a "Round n" counter for continuous practice
+(native `audio.loop`, so it keeps repeating with the phone locked), seek, ±10 s, 0.75×/0.8×/0.85×/0.9×/0.95×/1× speed with pitch preserved)
 plus a native `<audio controls>` fallback without JS, and a **Download audio** button.
 Each available notation has a **Download swar notes** button that serves a standalone HTML generated from the md (identical text).
 Missing items show a "coming soon" placeholder with a disabled (non-link) button.
@@ -69,3 +70,4 @@ python3 docs/baithak-build/build.py && python3 docs/baithak-build/verify.py   # 
 - Durga pieces are ordered Ektal first, then Teen Taal (swap the two `<article class="piece">` blocks to reverse).
 - GitHub Pages serves HTTP Range requests, so seeking works there; `python3 -m http.server` does NOT support Range (seek/skip fail locally). Use another static server to test seeking.
 - ~22 MB of audio lives in the repo (`assets/baithak/audio`).
+- `baithak.css` / `baithak.js` links carry `?v=<md5>` (set by build.py) so a deploy never pairs new html with a cached old js/css.
