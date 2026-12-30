@@ -1,5 +1,7 @@
 # Baithak — baithak.html (PRIVATE / UNLISTED)
 
+> Full machine-oriented handover for a fresh AI session: **docs/baithak.md** (read that first).
+
 **URL**: sitarsiva.in/baithak.html — shared by direct link only, with SRK Academy students.
 **Layout**: Standalone page (own CSS/JS, no site nav or footer) with 4 deep-linked tabs.
 
