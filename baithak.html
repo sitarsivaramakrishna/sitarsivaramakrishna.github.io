@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/baithak.css?v=5129302c">
+  <link rel="stylesheet" href="css/baithak.css?v=f0223cff">
   <noscript><style>.bk-panel[hidden]{display:block !important} .bk-tabbar{display:none}</style></noscript>
 </head>
 <body>
@@ -74,14 +74,15 @@
         </div>
         <article class="piece"><div class="piece-body">
           <h3 class="block-title">Listen</h3>
+          <h4 class="track-label">Sitar and voice &mdash; guruji's recording</h4>
           <div class="player">
-          <audio controls preload="none" src="assets/baithak/audio/shakti-sahita-ganapatim.mp3" aria-label="Shakti Sahita Ganapatim">Your browser does not support audio playback.</audio>
+          <audio controls preload="none" src="assets/baithak/audio/shakti-sahita-ganapatim.mp3" aria-label="Shakti Sahita Ganapatim, sitar and voice">Your browser does not support audio playback.</audio>
           <div class="p-ui" hidden>
             <div class="p-row">
               <button type="button" class="p-play" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></button>
               <button type="button" class="p-loop" aria-pressed="false" aria-label="Loop (repeat continuously)" title="Loop: repeat continuously"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V10a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
               <div class="p-main">
-                <input type="range" class="p-seek" min="0" max="1000" step="1" value="0" aria-label="Seek &ndash; Shakti Sahita Ganapatim">
+                <input type="range" class="p-seek" min="0" max="1000" step="1" value="0" aria-label="Seek &ndash; Shakti Sahita Ganapatim, sitar and voice">
                 <div class="p-time"><span class="p-cur">0:00</span><span class="p-rounds" aria-live="polite" hidden></span><span class="p-dur">3:14</span></div>
               </div>
             </div>
@@ -98,7 +99,32 @@
             </div>
           </div>
         </div>
-          <div class="btn-row"><a class="btn" href="assets/baithak/audio/shakti-sahita-ganapatim.mp3" download="Shakti-Sahita-Ganapatim.mp3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>Download audio <span style="opacity:.75;font-weight:400">(MP3 &middot; 3.9 MB)</span></a></div>
+          <h4 class="track-label">Pure tone &mdash; background score only, to play along</h4>
+          <div class="player">
+          <audio controls preload="none" src="assets/baithak/audio/shakti-sahita-ganapatim-pure-tone.mp3" aria-label="Shakti Sahita Ganapatim, pure tone">Your browser does not support audio playback.</audio>
+          <div class="p-ui" hidden>
+            <div class="p-row">
+              <button type="button" class="p-play" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10-6.5a1 1 0 0 0 0-1.68l-10-6.5A1 1 0 0 0 8 5.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg></button>
+              <button type="button" class="p-loop" aria-pressed="false" aria-label="Loop (repeat continuously)" title="Loop: repeat continuously"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V10a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
+              <div class="p-main">
+                <input type="range" class="p-seek" min="0" max="1000" step="1" value="0" aria-label="Seek &ndash; Shakti Sahita Ganapatim, pure tone">
+                <div class="p-time"><span class="p-cur">0:00</span><span class="p-rounds" aria-live="polite" hidden></span><span class="p-dur">3:14</span></div>
+              </div>
+            </div>
+            <div class="p-extras">
+              <span class="p-skip" role="group" aria-label="Skip"><button type="button" data-skip="-10">&minus;10s</button><button type="button" data-skip="10">+10s</button></span>
+              <span class="p-speed" role="group" aria-label="Playback speed">Speed
+                <button type="button" data-rate="0.75" aria-pressed="false">0.75&times;</button>
+                <button type="button" data-rate="0.8" aria-pressed="false">0.8&times;</button>
+                <button type="button" data-rate="0.85" aria-pressed="false">0.85&times;</button>
+                <button type="button" data-rate="0.9" aria-pressed="false">0.9&times;</button>
+                <button type="button" data-rate="0.95" aria-pressed="false">0.95&times;</button>
+                <button type="button" data-rate="1" aria-pressed="true">1&times;</button>
+              </span>
+            </div>
+          </div>
+        </div>
+          <div class="btn-row"><a class="btn" href="assets/baithak/audio/shakti-sahita-ganapatim.mp3" download="Shakti-Sahita-Ganapatim.mp3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>Download sitar <span style="opacity:.75;font-weight:400">(MP3 &middot; 3.9 MB)</span></a><a class="btn" href="assets/baithak/audio/shakti-sahita-ganapatim-pure-tone.mp3" download="Shakti-Sahita-Ganapatim-Pure-Tone.mp3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>Download pure tone <span style="opacity:.75;font-weight:400">(MP3 &middot; 3.9 MB)</span></a></div>
           <h3 class="block-title">Swar notes</h3>
           <div class="btn-row" style="margin:0 0 16px"><a class="btn ghost" href="assets/baithak/notes/Shakti-Sahita-Ganapatim-notation.html" download="Shakti-Sahita-Ganapatim-notation.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>Download swar notes <span style="opacity:.75;font-weight:400">(HTML)</span></a></div>
           <div class="key">

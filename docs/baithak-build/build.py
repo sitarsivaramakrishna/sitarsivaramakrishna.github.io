@@ -59,8 +59,8 @@ def player(src, title, dur):
           </div>
         </div>'''
 
-def dl_audio(src, fname, size):
-    return f'<a class="btn" href="{src}" download="{fname}">{ICON_DL}Download audio <span style="opacity:.75;font-weight:400">(MP3 &middot; {size})</span></a>'
+def dl_audio(src, fname, size, label='Download audio'):
+    return f'<a class="btn" href="{src}" download="{fname}">{ICON_DL}{label} <span style="opacity:.75;font-weight:400">(MP3 &middot; {size})</span></a>'
 
 def dl_notes(src, fname):
     return f'<a class="btn ghost" href="{src}" download="{fname}">{ICON_DL}Download swar notes <span style="opacity:.75;font-weight:400">(HTML)</span></a>'
@@ -158,8 +158,11 @@ PAGE = f'''<!DOCTYPE html>
         </div>
         <article class="piece"><div class="piece-body">
           <h3 class="block-title">Listen</h3>
-          {player('assets/baithak/audio/shakti-sahita-ganapatim.mp3', 'Shakti Sahita Ganapatim', '3:14')}
-          <div class="btn-row">{dl_audio('assets/baithak/audio/shakti-sahita-ganapatim.mp3', 'Shakti-Sahita-Ganapatim.mp3', '3.9 MB')}</div>
+          <h4 class="track-label">Sitar and voice &mdash; guruji's recording</h4>
+          {player('assets/baithak/audio/shakti-sahita-ganapatim.mp3', 'Shakti Sahita Ganapatim, sitar and voice', '3:14')}
+          <h4 class="track-label">Pure tone &mdash; background score only, to play along</h4>
+          {player('assets/baithak/audio/shakti-sahita-ganapatim-pure-tone.mp3', 'Shakti Sahita Ganapatim, pure tone', '3:14')}
+          <div class="btn-row">{dl_audio('assets/baithak/audio/shakti-sahita-ganapatim.mp3', 'Shakti-Sahita-Ganapatim.mp3', '3.9 MB', 'Download sitar')}{dl_audio('assets/baithak/audio/shakti-sahita-ganapatim-pure-tone.mp3', 'Shakti-Sahita-Ganapatim-Pure-Tone.mp3', '3.9 MB', 'Download pure tone')}</div>
           <h3 class="block-title">Swar notes</h3>
           <div class="btn-row" style="margin:0 0 16px">{dl_notes('assets/baithak/notes/Shakti-Sahita-Ganapatim-notation.html', 'Shakti-Sahita-Ganapatim-notation.html')}</div>
           {KEY_GANAPATIM}
