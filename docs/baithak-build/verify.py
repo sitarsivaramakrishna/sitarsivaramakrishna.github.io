@@ -25,5 +25,9 @@ with tempfile.TemporaryDirectory() as td:
         frag.write_text('<div class="nt">\n' + block + '\n', encoding='utf-8')
         download = ROOT / 'assets/baithak/notes' / md.replace('.md', '.html')
         rc |= V.main(str(HERE / 'sources' / md), str(frag), str(download))
+        served = download.with_suffix('.txt')
+        assert served.read_bytes() == download.read_bytes(), f'{served.name} differs from {download.name}'
+        assert f'href="assets/baithak/notes/{served.name}" download="{download.name}"' in page, \
+            f'page must download {served.name} as {download.name}'
 print('\nBAITHAK: ALL OK' if rc == 0 else '\nBAITHAK: FAILED')
 sys.exit(rc)

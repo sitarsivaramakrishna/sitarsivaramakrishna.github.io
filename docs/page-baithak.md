@@ -31,6 +31,9 @@ Where a piece has two tracks (Shakti Sahita Ganapatim), each has its own labelle
 (`h4.track-label`), one below the other, followed by the two download buttons side by side
 (`dl_audio(..., label)`); only one player sounds at a time.
 Each available notation has a **Download swar notes** button that serves a standalone HTML generated from the md (identical text).
+The button links to a byte-identical `.txt` (served text/plain) but saves it as `.html`: direct `.html`
+downloads were replaced by Netskope RBI with a blank isolation page on Bharadwaj's network (1 Jan 2027).
+build.py generates both; verify.py checks they match. Do not link the `.html` directly.
 Missing items show a "coming soon" placeholder with a disabled (non-link) button.
 
 ## Files

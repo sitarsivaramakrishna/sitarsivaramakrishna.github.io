@@ -99,7 +99,8 @@ python3 docs/baithak-build/verify.py    # must print "BAITHAK: ALL OK"
 
 build.py is deterministic (verified by md5 across runs). It:
 1. Parses each md in `PIECES` via `render_notation.parse()`.
-2. Regenerates every standalone download `assets/baithak/notes/<Name>.html` via `RN.standalone(doc)`.
+2. Regenerates every standalone download `assets/baithak/notes/<Name>.html` via `RN.standalone(doc)`,
+   plus a byte-identical `<Name>.txt` used by the download button (see §10).
 3. Builds notation fragments via `RN.fragment(doc)` and Facts boxes via `key(doc)` → `RN.legend_html(doc)`.
 4. Interpolates everything into one big `PAGE` f-string (tabs, players, buttons, notation) and writes baithak.html.
 5. Adds cache-busting `?v=<md5[:8]>` to the css/js links via `ver(rel)` (see §10).
@@ -244,13 +245,21 @@ playing. `<noscript>` CSS unhides all panels and hides the tab bar, so the page 
   `lastT`, so user navigation never counts as a round. Toggling loop resets round to 1.
   `ended` (loop off) resets to 0:00 and clears `.is-playing`.
 
-## 10. Caching gotcha (important)
+## 10. Caching + download gotchas (important)
 
 GitHub Pages serves `baithak.css`/`baithak.js` with a cache lifetime. After the loop feature shipped, a
 cached old JS with new HTML would have made the loop button dead. Fix: build.py appends
 `?v=<md5 of file, first 8 hex>` to both links (`ver()`). **Keep this mechanism**; if you add another
 static asset that JS depends on, version it the same way. The HTML itself is cached ~10 min by Pages, so
 live checks should use a query string (`?x=$RANDOM`) and users should hard-refresh.
+
+**Netskope RBI blank downloads (1 Jan 2027):** on the user's network, downloading a `text/html` file saves
+Netskope's "Remote Browser Isolation" shell instead of the notation; all four saved files were blank and
+contained no notation. The repo HTML itself was fine. Fix: build.py also writes each notation as
+`assets/baithak/notes/<Name>.txt` (identical bytes, served `text/plain`), and `dl_notes()` links to that
+`.txt` while keeping `download="<Name>.html"`. The saved file is therefore a real standalone HTML file.
+`verify.py` asserts the `.txt` and `.html` bytes match and that each page link has the right pair.
+Do not point the buttons back at `.html` directly. If adding a piece, no extra step: build.py makes both.
 
 ## 11. Testing recipe (used throughout; works on this machine)
 

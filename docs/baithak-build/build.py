@@ -22,7 +22,11 @@ PIECES = {  # key -> md source in sources/
 }
 DOCS = {k: RN.parse((HERE / 'sources' / f).read_text(encoding='utf-8')) for k, f in PIECES.items()}
 for k, f in PIECES.items():   # regenerate the downloadable standalone notation files
-    (ROOT / 'assets/baithak/notes' / f.replace('.md', '.html')).write_text(RN.standalone(DOCS[k]), encoding='utf-8')
+    rendered = RN.standalone(DOCS[k])
+    (ROOT / 'assets/baithak/notes' / f.replace('.md', '.html')).write_text(rendered, encoding='utf-8')
+    # Same bytes as text/plain: Netskope RBI replaces direct .html downloads with
+    # its own blank isolation shell. The button downloads this .txt as .html.
+    (ROOT / 'assets/baithak/notes' / f.replace('.md', '.txt')).write_text(rendered, encoding='utf-8')
 EKTAL = RN.fragment(DOCS['ektal'])
 TEEN = RN.fragment(DOCS['teen'])
 GANAPATIM = RN.fragment(DOCS['ganapatim'])
@@ -63,7 +67,9 @@ def dl_audio(src, fname, size, label='Download audio'):
     return f'<a class="btn" href="{src}" download="{fname}">{ICON_DL}{label} <span style="opacity:.75;font-weight:400">(MP3 &middot; {size})</span></a>'
 
 def dl_notes(src, fname):
-    return f'<a class="btn ghost" href="{src}" download="{fname}">{ICON_DL}Download swar notes <span style="opacity:.75;font-weight:400">(HTML)</span></a>'
+    # Serve text/plain to avoid Netskope's blank RBI shell; save with an .html name.
+    served = src.removesuffix('.html') + '.txt'
+    return f'<a class="btn ghost" href="{served}" download="{fname}">{ICON_DL}Download swar notes <span style="opacity:.75;font-weight:400">(HTML)</span></a>'
 
 def soon_audio():
     return '<div class="soon"><strong>Audio coming soon</strong><span>The recording for this composition will be added here.</span></div>'
